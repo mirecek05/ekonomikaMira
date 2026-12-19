@@ -103,6 +103,7 @@ function renderQuiz() {
     button.classList.toggle("incorrect", Boolean(answer?.checked && selected && !correct));
     button.setAttribute("aria-pressed", String(selected));
   });
+  document.querySelector("#quiz-check").disabled = !answer?.selected || answer.checked;
 
   const feedback = document.querySelector("#quiz-feedback");
   feedback.className = "quiz-feedback";
@@ -111,7 +112,9 @@ function renderQuiz() {
     feedback.classList.add(isCorrect ? "correct" : "incorrect");
     feedback.innerHTML = `<strong>${isCorrect ? "Správně." : `Správná odpověď: ${question.answer}.`}</strong>${question.explanation ? `<span>${escapeHtml(question.explanation)}</span>` : ""}`;
   } else {
-    feedback.textContent = "Vyber ANO nebo NE.";
+    feedback.textContent = answer?.selected
+      ? "Odpověď je vybraná. Potvrď ji tlačítkem Zkontrolovat."
+      : "Vyber ANO nebo NE.";
   }
 
   document.querySelector("#quiz-previous").disabled = currentIndex === 0;
@@ -131,7 +134,15 @@ document.addEventListener("click", event => {
 
   const answerButton = target.closest("[data-quiz-answer]");
   if (answerButton) {
-    answers.set(currentIndex, { selected: answerButton.dataset.quizAnswer, checked: true });
+    answers.set(currentIndex, { selected: answerButton.dataset.quizAnswer, checked: false });
+    renderQuiz();
+    return;
+  }
+
+  if (target.closest("#quiz-check")) {
+    const answer = answers.get(currentIndex);
+    if (!answer?.selected) return;
+    answer.checked = true;
     renderQuiz();
     return;
   }
