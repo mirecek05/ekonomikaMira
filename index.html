@@ -20,6 +20,7 @@
           <span class="toggle-ui" aria-hidden="true"></span>
           <strong id="explain-state">ZAPNUTO</strong>
         </label>
+        <button id="quiz-start" class="button button-dark" type="button">ANO / NE</button>
         <button id="study-start" class="button button-accent" type="button">Učit se <span aria-hidden="true">→</span></button>
         <button id="exam-start" class="button button-dark" type="button" aria-label="Spustit cvičný zápočet">Zápočet <span aria-hidden="true">↗</span></button>
       </div>
@@ -51,6 +52,10 @@
             <p>4 cvičení <span>·</span> výpočty, třídění i otázky</p>
           </div>
           <div id="exercise-cards" class="exercise-grid"></div>
+          <div class="quiz-callout">
+            <div><p class="eyebrow">RYCHLÉ OPAKOVÁNÍ</p><h3>Otázky ANO / NE</h3><p>Procvič si tvrzení ze zkouškových podkladů a hned zjisti, co máš správně.</p></div>
+            <button id="quiz-start-home" class="button button-accent" type="button">Procvičit otázky <span aria-hidden="true">→</span></button>
+          </div>
         </section>
       </section>
 
@@ -114,6 +119,40 @@
         <div id="exam-tasks" class="exam-tasks"></div>
         <div class="exam-submit-wrap"><button id="exam-submit" class="button button-accent" type="button">Vyhodnotit zápočet <span aria-hidden="true">→</span></button></div>
         <div id="exam-result" aria-live="polite"></div>
+      </section>
+
+      <section id="quiz-view" class="quiz-view" hidden>
+        <div class="quiz-heading">
+          <button id="quiz-back" class="text-button" type="button">← Ekonomika</button>
+          <p class="eyebrow">RYCHLÉ OPAKOVÁNÍ</p>
+          <h1>Otázky ANO / NE</h1>
+          <p class="practice-description">Vyber odpověď, zkontroluj ji a projdi si všechna tvrzení.</p>
+          <div class="quiz-progress">
+            <span id="quiz-progress-label"></span>
+            <span class="progress-track"><i id="quiz-progress-bar"></i></span>
+            <strong id="quiz-score"></strong>
+          </div>
+        </div>
+        <div class="quiz-layout">
+          <aside class="quiz-sidebar">
+            <div class="sidebar-title"><span>OTÁZKY</span><span id="quiz-count"></span></div>
+            <nav id="quiz-nav" class="quiz-nav" aria-label="Přehled otázek ANO / NE"></nav>
+          </aside>
+          <article class="quiz-card">
+            <div class="quiz-card-meta"><span id="quiz-number"></span><span id="quiz-category"></span></div>
+            <h2 id="quiz-question"></h2>
+            <div class="quiz-options" role="group" aria-label="Vyber odpověď">
+              <button type="button" data-quiz-answer="ANO">ANO</button>
+              <button type="button" data-quiz-answer="NE">NE</button>
+            </div>
+            <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-actions">
+              <button id="quiz-previous" class="button button-quiet" type="button">← Předchozí</button>
+              <button id="quiz-check" class="button button-accent" type="button">Zkontrolovat</button>
+              <button id="quiz-next" class="button button-dark" type="button">Další →</button>
+            </div>
+          </article>
+        </div>
       </section>
     </main>
     <footer><span>Studijní trenažér</span><span>Funguje offline · bez instalace</span></footer>
